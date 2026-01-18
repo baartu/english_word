@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oxford 3000™ Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-card">
+            <h1>Welcome Back</h1>
+            <p>Enter your username to track your progress</p>
+            <input type="text" id="username-input" placeholder="Username" onkeypress="handleLoginKey(event)">
+            <button class="btn btn-know" onclick="login()">Start Learning</button>
+        </div>
+    </div>
+
+    <div id="app" class="hidden">
+        <header>
+            <div class="header-top">
+                <h1>Oxford 3000™ Master</h1>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+            <div class="gamification-bar">
+                <span class="stat">User: <span id="user-name-display">-</span></span>
+                <span class="stat">Level: <span id="user-level">1</span></span>
+                <span class="stat">XP: <span id="user-xp">0</span></span>
+                <span class="stat">Mastered: <span id="words-mastered">0</span></span>
+                <span class="stat">Streak: <span id="user-streak">0</span> days</span>
+            </div>
+        </header>
+
+        <main id="dashboard" class="fade-in">
+            <div class="level-grid">
+                <div id="card-A1" class="level-card" onclick="startLevel('A1')">
+                    <h2>A1</h2>
+                    <p>Beginner</p>
+                    <p id="progress-A1">0% Complete</p>
+                </div>
+                <div id="card-A2" class="level-card" onclick="startLevel('A2')">
+                    <h2>A2</h2>
+                    <p>Elementary</p>
+                    <p id="progress-A2">0% Complete</p>
+                </div>
+                <div id="card-B1" class="level-card" onclick="startLevel('B1')">
+                    <h2>B1</h2>
+                    <p>Intermediate</p>
+                    <p id="progress-B1">0% Complete</p>
+                </div>
+                <div id="card-B2" class="level-card" onclick="startLevel('B2')">
+                    <h2>B2</h2>
+                    <p>Upper Intermediate</p>
+                    <p id="progress-B2">0% Complete</p>
+                </div>
+            </div>
+
+            <aside class="leaderboard-panel">
+                <h3>Top Learners</h3>
+                <ul id="leaderboard-list">
+                    <!-- Dynamic List -->
+                </ul>
+            </aside>
+        </main>
+
+        <div id="learning-area" class="learning-area hidden">
+            <div class="flashcard" onclick="flipCard()">
+                <div class="card-face card-front">
+                    <div id="word-display" class="word-display">Word</div>
+                    <div class="tap-hint">Tap to flip</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="word-header">
+                        <div id="word-display-back" class="word-display-small">Word</div>
+                        <div id="type-display" class="type-display">type</div>
+                        <div id="phonetic-display" class="phonetic"></div>
+                    </div>
+                    <div id="definition-area" class="definition-area">
+                        <div class="loading-def">Loading definition...</div>
+                    </div>
+                    <div id="turkish-area" class="turkish-area">
+                        <div id="turkish-display"></div>
+                    </div>
+                    <div id="example-area" class="example-area">
+                        <div id="example-display"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-learn" onclick="markResult(false)">Again</button>
+                <button class="btn btn-know" onclick="markResult(true)">Easy</button>
+            </div>
+
+            <button class="btn btn-back" onclick="showDashboard()">Back to Dashboard</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
